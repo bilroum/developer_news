@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif,
+        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+        "Noto Color Emoji";
+}
+
+#nprogress .spinner {
+    display: block;
+    position: fixed !important; /* Ensure it stays fixed */
+    top: 50% !important; /* Move it 50% from the top */
+    left: 50% !important; /* Move it 50% from the left */
+    z-index: 1031 !important; /* Ensure it appears above other elements */
+}
+
+@keyframes slideInTop {
+    from {
+        transform: translateY(-100px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOutTop {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-100px);
+        opacity: 0;
+    }
+}
+
+.animate-slide-in-top {
+    animation: slideInTop 0.5s ease-out;
+}
+
+.animate-slide-out-top {
+    animation: slideOutTop 0.5s ease-in forwards;
+}
