@@ -1,7 +1,21 @@
 import React from "react";
-import { Link } from "@inertiajs/react";
+import { Link, router } from "@inertiajs/react";
+import { usePage } from "@inertiajs/react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+    faRightToBracket,
+    faUserPlus,
+    faUser,
+    faPen,
+} from "@fortawesome/free-solid-svg-icons";
 
 function Navbar() {
+    const { auth } = usePage().props;
+
+    function handleLoggout(e) {
+        e.preventDefault();
+        router.post("/logout");
+    }
     return (
         <>
             <div className="bg-gray-50 w-full">
@@ -51,26 +65,63 @@ function Navbar() {
                         {/* Login/Register */}
                         <div className="flex items-center gap-4">
                             <div className="sm:flex sm:gap-4">
-                                <Link
-                                    className="block rounded-md bg-teal-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-teal-700"
-                                    href="#"
-                                >
-                                    Login
-                                </Link>
+                                {!auth.user ? (
+                                    <>
+                                        <Link
+                                            className="block rounded-md bg-teal-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-teal-700"
+                                            href="login"
+                                        >
+                                            <FontAwesomeIcon
+                                                icon={faRightToBracket}
+                                                className="mr-2"
+                                            />
+                                            <span>Login</span>
+                                        </Link>
 
-                                <Link
-                                    className="hidden rounded-md bg-gray-100 px-5 py-2.5 text-sm font-medium text-teal-600 transition hover:text-teal-600/75 sm:block"
-                                    href="#"
-                                >
-                                    Register
-                                </Link>
+                                        <Link
+                                            className="hidden rounded-md bg-gray-100 px-5 py-2.5 text-sm font-medium text-teal-600 transition hover:text-teal-600/75 sm:block"
+                                            href="register"
+                                        >
+                                            <FontAwesomeIcon
+                                                icon={faUserPlus}
+                                                className="mr-2"
+                                            />
+                                            <span>Register</span>
+                                        </Link>
+                                    </>
+                                ) : (
+                                    <>
+                                        <h1 className="py-2.5 px-5 text-sm font-medium text-gray-400">
+                                            Welcome{" "}
+                                            <FontAwesomeIcon
+                                                icon={faUser}
+                                                className="mr-1 ml-2"
+                                            />
+                                            <span>{auth.user.name}</span>
+                                        </h1>
+                                        <Link
+                                            className="block rounded-md bg-teal-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-teal-700"
+                                            href="/posts/create"
+                                        >
+                                            <FontAwesomeIcon
+                                                icon={faPen}
+                                                className="mr-2"
+                                            />
+                                            <span>Create</span>
+                                        </Link>
 
-                                <Link
-                                    className="block rounded-md bg-teal-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-teal-700"
-                                    href="/posts/create"
-                                >
-                                    Create
-                                </Link>
+                                        <button
+                                            className="hidden rounded-md px-5 py-2.5 text-sm font-medium text-teal-600 transition hover:text-teal-600/75 hover:cursor-pointer sm:block"
+                                            onClick={handleLoggout}
+                                        >
+                                            <FontAwesomeIcon
+                                                icon={faRightToBracket}
+                                                className="mr-2"
+                                            />
+                                            <span>Log out</span>
+                                        </button>
+                                    </>
+                                )}
                             </div>
 
                             <button className="block rounded-sm bg-gray-100 p-2.5 text-gray-600 transition hover:text-gray-600/75 md:hidden">
