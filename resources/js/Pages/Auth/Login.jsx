@@ -1,12 +1,18 @@
 import React from "react";
 import { useState } from "react";
 import { Link, useForm } from "@inertiajs/react";
+import FlashMessage from "../../Components/FlashMessage";
+import { usePage } from "@inertiajs/react";
 
 function Login() {
     const { data, setData, post, errors, setError } = useForm({
         email: "",
         password: "",
     });
+
+    const { flash } = usePage().props;
+    const [flashMessage, setFlashMessage] = useState(flash?.message || "");
+    const [flashType, setFlashType] = useState(flash?.type || "success");
 
     const [showPassword, setShowPassword] = useState(false);
 
