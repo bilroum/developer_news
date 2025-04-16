@@ -8,7 +8,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { formatDate } from "../utils/formatDate";
 
-function Show({ post, relatedPosts = [] }) {
+function Show({ post, relatedPosts = [], can }) {
     const { delete: destroy } = useForm();
 
     const handleDelete = (e) => {
@@ -60,32 +60,37 @@ function Show({ post, relatedPosts = [] }) {
                         </p>
 
                         {/* Buttons - Positioned Below Content */}
+
                         <div className="mt-10 flex gap-4">
                             {/* Edit Button */}
-                            <Link
-                                href={`/posts/${post.id}/edit`}
-                                className="bg-teal-600 text-white px-5 py-2.5 rounded-lg text-sm font-medium flex items-center hover:bg-teal-700 transition"
-                            >
-                                <FontAwesomeIcon
-                                    icon={faEdit}
-                                    className="mr-2"
-                                />
-                                Edit
-                            </Link>
-
-                            {/* Delete Button */}
-                            <form onSubmit={handleDelete}>
-                                <button
-                                    type="submit"
-                                    className="bg-red-700 text-white px-5 py-2.5 rounded-lg text-sm font-medium flex items-center hover:bg-red-800 hover:cursor-pointer transition"
+                            {can.update && (
+                                <Link
+                                    href={`/posts/${post.id}/edit`}
+                                    className="bg-teal-600 text-white px-5 py-2.5 rounded-lg text-sm font-medium flex items-center hover:bg-teal-700 transition"
                                 >
                                     <FontAwesomeIcon
-                                        icon={faTrash}
+                                        icon={faEdit}
                                         className="mr-2"
                                     />
-                                    Delete
-                                </button>
-                            </form>
+                                    Edit
+                                </Link>
+                            )}
+
+                            {/* Delete Button */}
+                            {can.delete && (
+                                <form onSubmit={handleDelete}>
+                                    <button
+                                        type="submit"
+                                        className="bg-red-700 text-white px-5 py-2.5 rounded-lg text-sm font-medium flex items-center hover:bg-red-800 hover:cursor-pointer transition"
+                                    >
+                                        <FontAwesomeIcon
+                                            icon={faTrash}
+                                            className="mr-2"
+                                        />
+                                        Delete
+                                    </button>
+                                </form>
+                            )}
                         </div>
                     </div>
 

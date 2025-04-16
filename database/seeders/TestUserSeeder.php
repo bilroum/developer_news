@@ -2,8 +2,11 @@
 
 namespace Database\Seeders;
 
+use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class TestUserSeeder extends Seeder
 {
@@ -13,5 +16,11 @@ class TestUserSeeder extends Seeder
     public function run(): void
     {
         //
+        User::create([
+            'name' => 'Test user',
+            'email' => 'test@test.com',
+            'email_verified_at' => Carbon::now(),
+            'password' => Hash::make('1234')
+        ]);
     }
 }

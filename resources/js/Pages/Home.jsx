@@ -19,7 +19,7 @@ function Home({ posts }) {
             setFlashType(flash.type || "success");
         }
     }, [flash]);
-
+    console.log(posts.data);
     return (
         <>
             <Head>
@@ -58,7 +58,7 @@ function Home({ posts }) {
                                         </h3>
 
                                         <p className="mt-1 text-sm text-gray-700">
-                                            By John Doe
+                                            By {post.user?.name ?? "Unknown"}
                                         </p>
 
                                         <p className="mt-4 line-clamp-2 text-sm text-pretty text-gray-700">

@@ -7,15 +7,17 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Requests\StorePostRequest;
 use App\Http\Requests\UpdatePostRequest;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class PostController extends Controller
 {
+    use AuthorizesRequests;
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        $posts = Post::latest()->paginate(6);
+        $posts = Post::with('user')->latest()->paginate(6);
         //
         return inertia('Home', ['posts' => $posts]);
     }
@@ -25,7 +27,7 @@ class PostController extends Controller
      */
     public function create()
     {
-        
+
         return inertia('Create');
     }
 
@@ -39,6 +41,7 @@ class PostController extends Controller
             'content' => 'required|string|min:10'
         ]);
 
+        $validateData['user_id'] = auth()->user()->id;
         Post::create($validateData);
 
         return redirect('/')->with(['message' => 'Post successfully created!', 'type' => 'success']);
@@ -50,7 +53,13 @@ class PostController extends Controller
     public function show(Post $post)
     {
         //
-        return inertia('Show', ['post' => $post]);
+        return inertia('Show', [
+            'post' => $post,
+            'can' => [
+                'update' => auth()->user()?->can('update', $post),
+                'delete' => auth()->user()?->can('delete', $post),
+            ],
+        ]);
     }
 
     /**
@@ -58,6 +67,9 @@ class PostController extends Controller
      */
     public function edit(Post $post)
     {
+        //Check if post owns the user
+        $this->authorize('update', $post);
+
         return  inertia('Edit', ['post' => $post]);
     }
 
@@ -66,6 +78,10 @@ class PostController extends Controller
      */
     public function update(Request $request, Post $post)
     {
+        //Check if post owns the user
+        $this->authorize('update', $post);
+
+
         $validateData = $request->validate([
             'title' => 'required|string|max:255',
             'content' => 'required|string|min:10'
@@ -81,6 +97,9 @@ class PostController extends Controller
      */
     public function destroy(Post $post)
     {
+        //Check if post owns the user
+        $this->authorize('delete', $post);
+
         $post->delete();
 
         return redirect('/')->with(['message' => 'You deleted the post successfully', 'type' => 'success']);
