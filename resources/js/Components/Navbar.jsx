@@ -204,7 +204,7 @@ function Navbar() {
                     >
                         <div className="max-w-screen-xl mx-auto px-6 py-4 space-y-3">
                             {/* General Navigation */}
-                            {auth.user.name && (
+                            {auth.user?.name && (
                                 <div className="flex items-center space-x-2 mb-4 border-b-teal-700 border-b-2">
                                     <h3 className='text-gray-600'>Welcome</h3> 
                                 <span className=" font-bold">

@@ -7,6 +7,7 @@ use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\SavedPostsController;
+use App\Http\Controllers\SearchController;
 use Illuminate\Routing\Controllers\Middleware;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Route;
@@ -14,6 +15,8 @@ use SebastianBergmann\CodeCoverage\Report\Html\Dashboard;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/posts', [PostController::class, 'index']);
+Route::get('/search', [SearchController::class, 'search'])->name('search');
+
 Route::resource('posts', PostController::class)->middleware('auth')->only('create', 'edit', 'update', 'destroy');
 // "/" and "/posts" point to the same method "index" for now
 Route::resource('posts', PostController::class)->except('create', 'edit', 'update', 'destroy');
