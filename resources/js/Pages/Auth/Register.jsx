@@ -3,6 +3,10 @@ import React from "react";
 import { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEye, faEyeSlash } from "@fortawesome/free-solid-svg-icons";
+import FormInput from "../../Components/FormInput";
+import ShowHideButton from "../../Components/ShowHideButton";
+import FormSubmitButton from "../../Components/FormSubmitButton";
+import ExistAccount from "../../Components/ExistAccount";
 
 function Register() {
     const { data, setData, post, errors, setError } = useForm({
@@ -14,8 +18,7 @@ function Register() {
 
     const [showPassword, setShowPassword] = useState(false); // For toggling password visibility
     const [showConfirmPassword, setShowConfirmPassword] = useState(false); // For toggling confirm password visibility
-    //cdn.idealo.com/folder/Product/203234/9/203234993/s1_produktbild_gross/jack-wolfskin-ather-down-jacket-men-black.jpg
-    https: console.log(errors);
+
     function handleRegister(e) {
         e.preventDefault();
         post("/register");
@@ -31,145 +34,73 @@ function Register() {
                         Register
                     </h1>
                     {/* Name Input */}
-                    <div className="mb-4">
-                        <label
-                            htmlFor="name"
-                            className="block text-sm font-medium text-teal-700"
-                        >
-                            Name
-                        </label>
-                        <input
-                            type="text"
-                            id="name"
-                            name="name"
-                            className="mt-1 w-full rounded border border-gray-200 p-2  sm:text-sm"
-                            placeholder="Full Name"
-                            value={data.name}
-                            onChange={(e) => setData("name", e.target.value)}
-                        />
-                        {errors.name && (
-                            <p className="text-red-500 text-sm">
-                                {errors.name}
-                            </p>
-                        )}
-                    </div>
+                    <FormInput
+                        label="Name"
+                        id="name"
+                        name="name"
+                        type="name"
+                        value={data.name}
+                        onChange={(e) => setData("name", e.target.value)}
+                        error={errors.name}
+                        placeholder="test@test.com"
+                    />
                     {/* email input */}
-                    <div className="mb-4">
-                        <label
-                            htmlFor="email"
-                            className="block text-sm font-medium text-teal-700"
-                        >
-                            Email
-                        </label>
-                        <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            className="mt-1 w-full rounded border border-gray-200 p-2  sm:text-sm"
-                            placeholder="youremail@email.com"
-                            value={data.email}
-                            onChange={(e) => setData("email", e.target.value)}
-                        />
-                        {errors.email && (
-                            <p className="text-red-500 text-sm">
-                                {errors.email}
-                            </p>
-                        )}
-                    </div>
+                    <FormInput
+                        label="Email"
+                        id="email"
+                        name="email"
+                        type="email"
+                        value={data.email}
+                        onChange={(e) => setData("email", e.target.value)}
+                        error={errors.email}
+                        placeholder="test@test.com"
+                    />
                     {/*password input*/}
-                    <div className="relative mb-4">
-                        <label
-                            htmlFor="password"
-                            className="block text-sm font-medium text-teal-700"
-                        >
-                            Password
-                        </label>
-                        <input
-                            type={showPassword ? "text" : "password"}
-                            id="password"
-                            name="password"
-                            className="mt-1 w-full rounded border border-gray-200 p-2  sm:text-sm"
-                            placeholder="Enter a password"
-                            value={data.password}
-                            onChange={(e) =>
-                                setData("password", e.target.value)
-                            }
-                        />
-                        {errors.password && (
-                            <p className="text-red-500 text-sm">
-                                {errors.password}
-                            </p>
-                        )}
-
-                        <button
-                            type="button"
+                    <FormInput
+                        label="Password"
+                        id="password"
+                        name="password"
+                        type={showPassword ? "text" : "password"}
+                        onChange={(e) => setData("password", e.target.value)}
+                        placeholder="Enter your password"
+                        autocomplete="password"
+                        error={errors.password}
+                    >
+                        <ShowHideButton
                             onClick={() => setShowPassword(!showPassword)}
-                            className="absolute right-2 top-2/3 transform -translate-y-1/2 text-medium text-teal-600 sm:text-sm hover:cursor-pointer hover:text-teal-700"
-                        >
-                            <FontAwesomeIcon
-                                icon={showPassword ? faEyeSlash : faEye}
-                                className="mr-2"
-                            />
-                            {showPassword ? "Hide" : "Show"}
-                        </button>
-                    </div>
-                    {/* confirm password input*/}
-                    <div className="relative mb-4">
-                        <label
-                            htmlFor="password_confirmation"
-                            className="block text-sm font-medium text-teal-700"
-                        >
-                            Password confirmation
-                        </label>
-                        <input
-                            type={showConfirmPassword ? "text" : "password"}
-                            id="password_confirmation"
-                            name="password_confirmation"
-                            className="mt-1 w-full rounded border border-gray-200 p-2  sm:text-sm"
-                            placeholder="Confirm the password"
-                            value={data.password_confirmationn}
-                            onChange={(e) =>
-                                setData("password_confirmation", e.target.value)
-                            }
+                            show={showPassword}
                         />
-
-                        {errors.password_confirmation && (
-                            <p className="text-red-500 text-sm">
-                                {errors.password_confirmation}
-                            </p>
-                        )}
-                        <button
-                            type="button"
+                    </FormInput>
+                    {/* confirm password input*/}
+                    <FormInput
+                        label="Password"
+                        id="password_confirmation"
+                        name="password_confirmation"
+                        type={showPassword ? "text" : "password"}
+                        onChange={(e) =>
+                            setData("password_confirmation", e.target.value)
+                        }
+                        placeholder="Connfirm your password"
+                        autocomplete="password-confirmation"
+                        error={errors.password_confirmation}
+                    >
+                        <ShowHideButton
                             onClick={() =>
                                 setShowConfirmPassword(!showConfirmPassword)
                             }
-                            className="absolute right-2 top-2/3 transform -translate-y-1/2 text-medium text-teal-600 sm:text-sm hover:cursor-pointer hover:text-teal-700"
-                        >
-                            <FontAwesomeIcon
-                                icon={showPassword ? faEyeSlash : faEye}
-                                className="mr-2"
-                            />
-                            {showConfirmPassword ? "Hide" : "Show"}
-                        </button>
-                    </div>
+                            show={showConfirmPassword}
+                        />
+                    </FormInput>
+
                     {/* Submit Button */}
-                    <div className="text-center">
-                        <button
-                            type="submit"
-                            className="w-full rounded-md bg-teal-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-teal-700 hover:cursor-pointer"
-                        >
-                            Register
-                        </button>
-                    </div>
-                    <p className="mt-4 text-gray-500">
-                        Already have an account?
-                        <Link
-                            href="/login"
-                            className="ml-1 text-teal-600 hover:text-teal-700"
-                        >
-                            Login
-                        </Link>
-                    </p>
+                    <FormSubmitButton submitText="Register" />
+
+                    <ExistAccount
+                        text="Already have an account?
+"
+                        route="/login"
+                        textLink="Login"
+                    />
                 </form>
             </div>
         </>

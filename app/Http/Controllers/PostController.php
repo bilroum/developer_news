@@ -19,7 +19,7 @@ class PostController extends Controller
     {
         $posts = Post::with('user')->latest()->paginate(6);
         //
-        return inertia('Home', ['posts' => $posts]);
+        return inertia('News', ['posts' => $posts]);
     }
 
     /**
@@ -52,6 +52,7 @@ class PostController extends Controller
      */
     public function show(Post $post)
     {
+        $post->load('user');
         //
         return inertia('Show', [
             'post' => $post,
@@ -88,6 +89,10 @@ class PostController extends Controller
         ]);
 
         $post->update($validateData);
+        if ($request->query('from') === 'dashboard') {
+
+            return redirect()->route('dashboard')->with(['message' => 'Post updated', 'type' => 'success']);
+        }
 
         return redirect('/')->with(['message' => 'Post successfully updated!', 'type' => 'success']);
     }
@@ -101,7 +106,10 @@ class PostController extends Controller
         $this->authorize('delete', $post);
 
         $post->delete();
+        if (request()->query('from') === 'dashboard') {
 
+            return redirect()->route('dashboard')->with(['message' => 'Post deleted', 'type' => 'success']);
+        }
         return redirect('/')->with(['message' => 'You deleted the post successfully', 'type' => 'success']);
     }
 }

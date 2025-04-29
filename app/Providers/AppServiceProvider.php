@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use Inertia\Inertia;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +20,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        //if logged in then acces the user
+        Inertia::share([
+            'auth' => [
+                'user' => fn() => Auth::user(),
+            ],
+        ]);
     }
 }

@@ -41,7 +41,7 @@ function Show({ post, relatedPosts = [], can }) {
                             <div>
                                 <p className="text-gray-700 text-sm">
                                     <span className="font-semibold">
-                                        By John Doe
+                                        By {post.user?.name ?? "Unknown"}
                                     </span>
                                 </p>
                                 <p className="text-xs text-gray-500 flex items-center">
@@ -65,7 +65,7 @@ function Show({ post, relatedPosts = [], can }) {
                             {/* Edit Button */}
                             {can.update && (
                                 <Link
-                                    href={`/posts/${post.id}/edit`}
+                                    href={`/posts/${post.id}/edit?from=post`}
                                     className="bg-teal-600 text-white px-5 py-2.5 rounded-lg text-sm font-medium flex items-center hover:bg-teal-700 transition"
                                 >
                                     <FontAwesomeIcon

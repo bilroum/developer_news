@@ -1,6 +1,7 @@
 import { Link } from "@inertiajs/react";
 import Navbar from "../Components/Navbar";
 import Footer from "../Components/Footer";
+import AutoBreadcrumb from "../Components/AutoBreadcrump";
 
 export default function Layout({ children }) {
     return (
@@ -10,7 +11,8 @@ export default function Layout({ children }) {
                     <Navbar />
                 </header>
 
-                <main className=" bg-gray-100">
+                <main className="bg-gray-100">
+                    {/*   <AutoBreadcrumb /> */}
                     {children}
                 </main>
 
