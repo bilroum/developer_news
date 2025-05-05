@@ -15,7 +15,8 @@ function PostCard({ post, onTagClick, isSaved }) {
     const { post: sendPost } = useForm();
 
     const toggleSave = () => {
-        sendPost(`/posts/${post.id}/toggle-save`);
+        sendPost(`/posts/${post.id}/toggle-save`, {
+        });
     };
 
     return (
@@ -23,7 +24,7 @@ function PostCard({ post, onTagClick, isSaved }) {
             <div className="mb-4">
                 <div
                     href="#"
-                    className="rounded-lg bg-white p-4 shadow-md sm:p-6 flex flex-col h-full hover:bg-gray-50 transition-all duration-200"
+                    className="relative rounded-lg bg-white p-4 shadow-md sm:p-6 flex flex-col h-full hover:bg-gray-50 transition-all duration-200"
                 >
                     <div className="sm:flex sm:justify-between sm:gap-4 lg:gap-6 flex-grow">
                         <div className="sm:order-last sm:shrink-0">
@@ -106,12 +107,13 @@ function PostCard({ post, onTagClick, isSaved }) {
 
                     <button
                         onClick={toggleSave}
-                        className=" text-teal-600 hover:text-teal-800"
+                        className="absolute text-yellow-600 hover:text-teal-800 top-0.5 right-0.5"
                     >
                         <FontAwesomeIcon
                             icon={isSaved ? solidBookmark : regularBookmark}
+                            className="mr-2 text-2xl"
                         />
-                        {isSaved ? 'saved' : 'unsaved'}
+                        
                     </button>
                 </div>
             </div>

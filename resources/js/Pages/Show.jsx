@@ -19,8 +19,6 @@ function Show({ post, relatedPosts = [], can }) {
         }
     };
 
-    console.log(useForm());
-
     return (
         <div className="bg-gray-100 min-h-screen px-4">
             <div className="container mx-auto py-10">

@@ -1,17 +1,13 @@
 import { useForm, Link } from "@inertiajs/react";
 import React from "react";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { router } from "@inertiajs/react";
-
-import { usePage } from "@inertiajs/react";
-
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faEye, faEyeSlash } from "@fortawesome/free-solid-svg-icons";
 import FlashMessage from "../../Components/FlashMessage";
-import { faBookmark, faHome, faUser } from "@fortawesome/free-solid-svg-icons";
 import DashboardLayout from "../../Components/DashboardLayout";
 import FormInput from "../../Components/FormInput";
 import ShowHideButton from "../../Components/ShowHideButton";
+import useFlashMessage from "../../hooks/useFlashMessage";
+
 
 function profile({ user }) {
     const { data, setData, patch, errors, setError } = useForm({
@@ -79,16 +75,8 @@ function profile({ user }) {
             },
         });
     }
-    const { flash } = usePage().props;
-    const [flashMessage, setFlashMessage] = useState(flash?.message || "");
-    const [flashType, setFlashType] = useState(flash?.type || "success");
-
-    useEffect(() => {
-        if (flash?.message) {
-            setFlashMessage(flash.message);
-            setFlashType(flash.type || "success");
-        }
-    }, [flash]); // Re-run the effect when flash changes
+        const { flashMessage, flashType, setFlashMessage } = useFlashMessage();
+    
 
     return (
         <>

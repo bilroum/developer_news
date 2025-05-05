@@ -2,16 +2,13 @@ import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEdit, faTrash } from "@fortawesome/free-solid-svg-icons";
 import { Link } from "@inertiajs/react";
-import { useState, useEffect } from "react";
-import { usePage } from "@inertiajs/react";
 import FlashMessage from "../../Components/FlashMessage";
 import { useForm } from "@inertiajs/react";
 import DashboardLayout from "../../Components/DashboardLayout";
+import useFlashMessage from "../../hooks/useFlashMessage";
 
 function index({ posts }) {
-    const { flash } = usePage().props;
-    const [flashMessage, setFlashMessage] = useState(flash?.message || "");
-    const [flashType, setFlashType] = useState(flash?.type || "success");
+    const { flashMessage, flashType, setFlashMessage } = useFlashMessage();
     const { delete: destroy } = useForm();
 
     function handleDelete(e, post) {
@@ -21,13 +18,6 @@ function index({ posts }) {
         }
     }
 
-    useEffect(() => {
-        if (flash?.message) {
-            setFlashMessage(flash.message);
-            setFlashType(flash.type || "success");
-        }
-    }, [flash]);
-    console.log(posts);
     return (
         <>
             {flashMessage && (

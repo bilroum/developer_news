@@ -16,9 +16,7 @@ function Login() {
         password: "",
     });
 
-    const { flash } = usePage().props;
-    const [flashMessage, setFlashMessage] = useState(flash?.message || "");
-    const [flashType, setFlashType] = useState(flash?.type || "success");
+   
 
     const [showPassword, setShowPassword] = useState(false);
 

@@ -1,27 +1,17 @@
 import React from "react";
-import { Link, usePage, Head } from "@inertiajs/react";
+import { Link,  Head } from "@inertiajs/react";
 import FlashMessage from "../Components/FlashMessage";
 import { useState, useEffect } from "react";
 import PostCard from "../Components/PostCard";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faNewspaper } from "@fortawesome/free-solid-svg-icons";
 import HeroSection from "../Components/HeroSection";
+import useFlashMessage from '../hooks/useFlashMessage'
 
 function Home({ posts }) {
-    const { flash } = usePage().props;
-    const [flashMessage, setFlashMessage] = useState(flash?.message || "");
-    const [flashType, setFlashType] = useState(flash?.type || "success");
-
+    const { flashMessage, flashType, setFlashMessage } = useFlashMessage();
+console.log(posts);
     const [activeTag, setActiveTag] = useState(null);
-
-    useEffect(() => {
-        console.log(posts);
-
-        if (flash?.message) {
-            setFlashMessage(flash.message);
-            setFlashType(flash.type || "success");
-        }
-    }, [flash, activeTag]);
 
     const handleTagClick = (tag) => {
         setActiveTag(tag === activeTag ? null : tag); // toggle tag
