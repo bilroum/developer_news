@@ -21,7 +21,7 @@ function FlashMessage({ message, onClose, type = "success" }) {
     // Define background colors based on type
     const bgColor =
         type === "error"
-            ? "bg-red-50 text-red-800"
+            ? "bg-red-200 text-red-800"
             : "bg-green-50 text-green-800";
 
     return (
@@ -38,7 +38,9 @@ function FlashMessage({ message, onClose, type = "success" }) {
                         viewBox="0 0 24 24"
                         stroke-width="1.5"
                         stroke="currentColor"
-                        className="size-6 text-green-600"
+                        className={`size-6 ${
+                            type == "error" ? "text-red-800" : "text-green-600"
+                        }`}
                     >
                         {type === "error" ? (
                             <path

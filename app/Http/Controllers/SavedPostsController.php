@@ -21,7 +21,7 @@ class SavedPostsController extends Controller
 
         if ($user->savedPosts()->where('post_id', $post->id)->exists()) {
             $user->savedPosts()->detach($post->id);
-            return back()->with(['message' => 'Post unsaved.', 'type' => 'success']);
+            return back()->with(['message' => 'Post unsaved.', 'type' => 'error']);
         } else {
             $user->savedPosts()->attach($post->id);
         }

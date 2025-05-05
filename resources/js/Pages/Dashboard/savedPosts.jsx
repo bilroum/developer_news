@@ -5,18 +5,11 @@ import { faBookmark as regularBookmark } from "@fortawesome/free-regular-svg-ico
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import FlashMessage from "../../Components/FlashMessage";
 import { usePage } from "@inertiajs/react";
+import useFlashMessage from "../../hooks/useFlashMessage";
 
 export default function savedPosts({ posts }) {
-    const { flash } = usePage().props;
-    const [flashMessage, setFlashMessage] = useState(flash?.message || "");
-    const [flashType, setFlashType] = useState(flash?.type || "success");
+    const { flashMessage, flashType, setFlashMessage } = useFlashMessage();
 
-    useEffect(() => {
-        if (flash?.message) {
-            setFlashMessage(flash.message);
-            setFlashType(flash.type || "success");
-        }
-    }, [flash]);
     const { post: sendPost } = useForm();
 
     function handleDeleteSavedPost(postId) {
@@ -24,18 +17,20 @@ export default function savedPosts({ posts }) {
     }
     return (
         <>
-            <FlashMessage
-                message={flashMessage}
-                type={flashType}
-                onClose={() => setFlashMessage("")}
-            />
+            {flashMessage && (
+                <FlashMessage
+                    message={flashMessage}
+                    type={flashType}
+                    onClose={() => setFlashMessage("")}
+                />
+            )}
             <DashboardLayout>
                 <h2 className="text-lg font-bold text-gray-900 mb-4">
                     Saved Posts
                 </h2>
 
                 <div className="flex flex-col space-y-12">
-                    {posts.data
+                    {posts.data && posts.data.length > 0
                         ? posts.data.map((savedPost) => (
                               <div
                                   key={savedPost.id}
