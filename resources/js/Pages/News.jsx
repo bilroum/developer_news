@@ -39,7 +39,11 @@ function News({ posts }) {
                 </h1>
                 <div className="grid grid-cols-1 sm:grid-cols-2  gap-6 justify-center">
                     {posts.data.map((post) => (
-                        <PostCard key={post.id} post={post} />
+                        <PostCard
+                            key={post.id}
+                            post={post}
+                            isSaved={post.is_saved}
+                        />
                     ))}
                 </div>
 

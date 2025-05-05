@@ -12,6 +12,8 @@ function Home({ posts }) {
     const [flashMessage, setFlashMessage] = useState(flash?.message || "");
     const [flashType, setFlashType] = useState(flash?.type || "success");
 
+    const [activeTag, setActiveTag] = useState(null);
+
     useEffect(() => {
         console.log(posts);
 
@@ -19,7 +21,21 @@ function Home({ posts }) {
             setFlashMessage(flash.message);
             setFlashType(flash.type || "success");
         }
-    }, [flash]);
+    }, [flash, activeTag]);
+
+    const handleTagClick = (tag) => {
+        setActiveTag(tag === activeTag ? null : tag); // toggle tag
+    };
+
+    const filteredPosts = activeTag
+        ? posts.filter((post) =>
+              post.tags
+                  ?.split(",")
+                  .map((t) => t.trim())
+                  .includes(activeTag)
+          )
+        : posts;
+
     return (
         <>
             <Head>
@@ -33,15 +49,36 @@ function Home({ posts }) {
                 />
             )}
 
-            <HeroSection/>
-            
+            <HeroSection />
+
             <div className="md:max-w-screen-xl container mx-auto px-4 py-10">
                 <h1 className="text-teal-700 text-bold text-2xl mb-6">
                     Latest News
                 </h1>
+
+                {activeTag && (
+                    <div className="mb-6 text-sm text-gray-700">
+                        Filtering by tag:{" "}
+                        <span className="font-semibold text-emerald-600">
+                            {activeTag}
+                        </span>
+                        <button
+                            onClick={() => setActiveTag(null)}
+                            className="ml-4 text-red-400 hover:text-red-600 hover:cursor-pointer underline text-sm"
+                        >
+                            Clear Filter
+                        </button>
+                    </div>
+                )}
+
                 <div className="grid grid-cols-1 sm:grid-cols-2  gap-6 justify-center">
-                    {posts.map((post) => (
-                        <PostCard key={post.id} post={post} />
+                    {filteredPosts.map((post) => (
+                        <PostCard
+                            key={post.id}
+                            post={post}
+                            onTagClick={handleTagClick}
+                            isSaved={post.is_saved}
+                        />
                     ))}
                 </div>
                 <div className="my-12 flex flex-col items-center gap-4">

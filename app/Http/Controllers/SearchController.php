@@ -17,8 +17,7 @@ class SearchController extends Controller
             $query->where(
                 function ($q) use ($keywords) {
                     $q->whereRaw('LOWER(title) LIKE ?', ['%' . $keywords . '%'])
-                        ->orWhereRaw('LOWER(content) LIKE ?', ['%' . $keywords . '%']);
-                }
+                        ->orWhereRaw('LOWER(content) LIKE ?', ['%' . $keywords . '%']);                }
             );
         }
 
@@ -26,6 +25,6 @@ class SearchController extends Controller
 
         $results = $query->paginate(6);
 
-        return inertia('SearchResults', ['posts' => $results]);
+        return inertia('SearchResults', ['posts' => $results, 'keyword' => $keywords]);
     }
 }

@@ -33,4 +33,5 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard')->middleware('auth');
 Route::get('/dashboard/profile', [ProfileController::class, 'index'])->name('profile')->middleware('auth');
 Route::post('/dashboard/profile', [ProfileController::class, 'update'])->name('profile.update')->middleware('auth');
-Route::get('/dashboard/saved', [SavedPostsController::class, 'saved'])->name('saved')->middleware('auth');
+Route::get('/dashboard/saved', [SavedPostsController::class, 'index'])->name('saved.index')->middleware('auth');
+Route::post('posts/{post}/toggle-save', [SavedPostsController::class, 'toggle'])->name('posts.toggleSave')->middleware('auth');

@@ -36,4 +36,9 @@ class Post extends Model
     public function user():BelongsTo{
         return $this->belongsTo(User::class);
     }
+
+    public function savedPosts()
+    {
+        return $this->belongsToMany(Post::class, 'post_user_saved')->withTimestamps();
+    }
 }

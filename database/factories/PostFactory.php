@@ -22,7 +22,7 @@ class PostFactory extends Factory
         return [
             'title' => $this->faker->sentence,  // Generates a random title
             'content' => $this->faker->paragraph,  // Generates a random content
-            'tags' => $this->faker->words(3, true),  // Generates random tags (space-separated)
+            'tags' => implode(',', $this->faker->words(3)), // comma-separated tags
             'slug' => Str::slug($this->faker->sentence),  // Automatically generates a slug
         ];
     }

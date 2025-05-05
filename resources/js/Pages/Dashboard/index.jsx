@@ -47,7 +47,7 @@ function index({ posts }) {
                     {posts.map((post) => (
                         <div
                             key={post.id}
-                            className="  border-b-2 border-gray-100 p-4 flex flex-col md:flex-row md:justify-between md:items-center gap-2"
+                            className="border-b-2 border-gray-100 p-4 flex flex-col md:flex-row md:justify-between md:items-center gap-2"
                         >
                             <Link>{post.title}</Link>
                             <div className="flex gap-4">

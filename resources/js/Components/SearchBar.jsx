@@ -16,14 +16,8 @@ function SearchBar() {
         e.preventDefault();
         console.log("data", data);
         if (data.keywords.trim() !== "") {
-            get(
-                "/search",
-                { keywords: data.keywords },
-                {
-                    preserveScroll: true,
-                    preserveState: false,
-                }
-            );
+            get("/search");
+
             setIsExpanded(false); // for desktop
             setShowMobileSearch(false); // for mobile
             setData("keywords", ""); // optional: clear input
@@ -33,6 +27,8 @@ function SearchBar() {
     useEffect(() => {
         if (isExpanded && desktopInputRef.current) {
             desktopInputRef.current.focus();
+        } else if (showMobileSearch && mobileInputRef.current) {
+            mobileInputRef.current.focus();
         }
     }, [isExpanded, showMobileSearch]);
 
@@ -95,7 +91,7 @@ function SearchBar() {
                             Search
                         </h2>
                         <button
-                        type="button"
+                            type="button"
                             className="text-gray-500 text-xl"
                             onClick={() => {
                                 setShowMobileSearch(false);

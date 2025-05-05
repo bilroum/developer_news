@@ -4,9 +4,20 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCalendarDays, faBookOpen } from "@fortawesome/free-solid-svg-icons";
 import { formatDate } from "../utils/formatDate";
 import { calculateReadingTime } from "../utils/calculateReadingTime";
-import {truncateText} from "../utils/truncateText";
+import { truncateText } from "../utils/truncateText";
+import { faBookmark as solidBookmark } from "@fortawesome/free-solid-svg-icons";
+import { faBookmark as regularBookmark } from "@fortawesome/free-regular-svg-icons";
+import { useForm } from "@inertiajs/react";
 
-function PostCard({ post }) {
+function PostCard({ post, onTagClick, isSaved }) {
+    const tagsStr = post.tags;
+    const tags = tagsStr.split(",");
+    const { post: sendPost } = useForm();
+
+    const toggleSave = () => {
+        sendPost(`/posts/${post.id}/toggle-save`);
+    };
+
     return (
         <>
             <div className="mb-4">
@@ -36,6 +47,22 @@ function PostCard({ post }) {
                                 {truncateText(post.content)}
                             </p>
                         </div>
+                    </div>
+                    {/* Tags */}
+                    <div className="flex items-center gap-2 mt-4">
+                        <h4 className="text-gray-500 text-sm">Tags:</h4>
+                        {tags &&
+                            tags.map((tag, index) => (
+                                <button
+                                    key={index}
+                                    onClick={() => onTagClick?.(tag.trim())}
+                                    className="inline-flex items-center justify-center rounded-full border border-emerald-500 px-2.5 py-0.5 text-emerald-700 hover:bg-emerald-100 hover:cursor-pointer transition"
+                                >
+                                    <p className="text-sm whitespace-nowrap">
+                                        {tag.trim()}
+                                    </p>
+                                </button>
+                            ))}
                     </div>
 
                     <dl className="mt-6 flex gap-4 lg:gap-6">
@@ -76,6 +103,16 @@ function PostCard({ post }) {
                     >
                         Read more...
                     </Link>
+
+                    <button
+                        onClick={toggleSave}
+                        className=" text-teal-600 hover:text-teal-800"
+                    >
+                        <FontAwesomeIcon
+                            icon={isSaved ? solidBookmark : regularBookmark}
+                        />
+                        {isSaved ? 'saved' : 'unsaved'}
+                    </button>
                 </div>
             </div>
         </>

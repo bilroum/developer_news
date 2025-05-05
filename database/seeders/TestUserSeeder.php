@@ -16,11 +16,13 @@ class TestUserSeeder extends Seeder
     public function run(): void
     {
         //
-        User::create([
-            'name' => 'Test user',
-            'email' => 'test@test.com',
-            'email_verified_at' => Carbon::now(),
-            'password' => Hash::make('1234')
-        ]);
+        User::firstOrCreate(
+            ['email' => 'test@test.com'],
+            [
+                'name' => 'Test user',
+                'email_verified_at' => Carbon::now(),
+                'password' => Hash::make('1234')
+            ]
+        );
     }
 }
