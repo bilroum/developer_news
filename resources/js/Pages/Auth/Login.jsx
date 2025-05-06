@@ -9,18 +9,19 @@ import FormInput from "../../Components/FormInput";
 import ShowHideButton from "../../Components/ShowHideButton";
 import FormSubmitButton from "../../Components/FormSubmitButton";
 import ExistAccount from "../../Components/ExistAccount";
+import FormRadio from "../../Components/FormRadio";
 
 function Login() {
+    const [remember, setRemember] = useState(false);
     const { data, setData, post, errors, setError } = useForm({
         email: "",
         password: "",
+        remember: remember,
     });
-
-   
 
     const [showPassword, setShowPassword] = useState(false);
 
-    console.log(errors);
+    console.log(data);
     function handleRegister(e) {
         e.preventDefault();
         post("/login");
@@ -66,6 +67,18 @@ function Login() {
 
                     {/* Submit Button */}
                     <FormSubmitButton submitText="Login" />
+
+                    <FormRadio
+                        label="Remember me"
+                        id="remember"
+                        name="remember"
+                        checked={remember}
+                        onChange={(e) => {
+                            setRemember(e.target.checked);
+                            setData("remember", e.target.checked);
+                        }}
+                        error={errors.password}
+                    ></FormRadio>
 
                     <ExistAccount
                         text="Don't have an account?"

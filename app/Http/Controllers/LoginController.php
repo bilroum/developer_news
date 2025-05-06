@@ -22,7 +22,7 @@ class LoginController extends Controller
         ]);
 
         // Attempt to log the user in
-        if (Auth::attempt($credentials)) {
+        if (Auth::attempt($credentials,$request->remember)) {
             // Regenerate the session to prevent fixation attacks
             $request->session()->regenerate();
 

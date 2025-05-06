@@ -10,12 +10,17 @@ import { useState, useEffect } from "react";
 import PostCard from "../Components/PostCard";
 
 function News({ posts }) {
+    const [activeTag, setActiveTag] = useState(null);
+
+    const handleTagClick = (tag) => {
+        setActiveTag(tag === activeTag ? null : tag); // toggle tag
+    };
     return (
         <>
             <Head>
                 <title>Test Title</title>
             </Head>
-            
+
             <div className="md:max-w-screen-xl container mx-auto px-4 py-10">
                 <h1 className="text-teal-700 text-bold text-2xl mb-6">
                     All News
@@ -25,6 +30,7 @@ function News({ posts }) {
                         <PostCard
                             key={post.id}
                             post={post}
+                            onTagClick={handleTagClick}
                             isSaved={post.is_saved}
                         />
                     ))}
