@@ -17,8 +17,7 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/posts', [PostController::class, 'index']);
 Route::get('/search', [SearchController::class, 'search'])->name('search');
 
-Route::resource('posts', PostController::class)->middleware('auth')->only('create', 'edit', 'update', 'destroy');
-// "/" and "/posts" point to the same method "index" for now
+Route::resource('posts', PostController::class)->middleware(['auth', 'verified'])->only('create', 'edit', 'update', 'destroy');
 Route::resource('posts', PostController::class)->except('create', 'edit', 'update', 'destroy');
 
 Route::middleware('guest')->group(function () {
@@ -28,10 +27,19 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [LoginController::class, 'authenticate'])->name('login.authenticate');
 });
 
+
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/dashboard/profile', [ProfileController::class, 'index'])->name('profile');
+    Route::post('/dashboard/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::get('/dashboard/saved', [SavedPostsController::class, 'index'])->name('saved.index');
+    Route::post('posts/{post}/toggle-save', [SavedPostsController::class, 'toggle'])->name('posts.toggleSave');
+});
+
+/* Verification */
+Route::get('/email/verify', [RegisterController::class, 'verifyNotice'])->middleware('auth')->name('verification.notice');
+Route::get('/email/verify/{id}/{hash}', [RegisterController::class, 'verificationHandler'])->middleware(['auth', 'signed'])->name('verification.verify');
+Route::post('/email/verification-notification', [RegisterController::class, 'verifySend'])->middleware(['auth', 'throttle:6,1'])->name('verification.send');
+
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
-Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard')->middleware('auth');
-Route::get('/dashboard/profile', [ProfileController::class, 'index'])->name('profile')->middleware('auth');
-Route::post('/dashboard/profile', [ProfileController::class, 'update'])->name('profile.update')->middleware('auth');
-Route::get('/dashboard/saved', [SavedPostsController::class, 'index'])->name('saved.index')->middleware('auth');
-Route::post('posts/{post}/toggle-save', [SavedPostsController::class, 'toggle'])->name('posts.toggleSave')->middleware('auth');

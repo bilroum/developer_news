@@ -7,6 +7,8 @@ use Inertia\Response;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Auth\Events\Registered;
+use Illuminate\Foundation\Auth\EmailVerificationRequest;
 
 class RegisterController extends Controller
 {
@@ -28,6 +30,36 @@ class RegisterController extends Controller
 
         $user = User::create($validateData);
 
-        return redirect('/')->with(['message' => 'Registered successfully. You can now log in!', 'type' => 'success']);
+        event(new Registered($user));
+
+        auth()->login($user);
+
+
+        //return redirect('/')->with(['message' => 'Registered successfully. You can now log in!', 'type' => 'success']);
+        return redirect()->route('verification.notice');
+    }
+
+    /* Verifying email */
+
+    /* verify email- notice */
+    public function verifyNotice()
+    {
+        return inertia('Auth/VerifyEmail');
+    }
+
+    /* verification handler  */
+    public function verificationHandler(EmailVerificationRequest $request)
+    {
+        $request->fulfill();
+
+        return redirect('/')->with(['message' => 'Verification success. You can now log in!', 'type' => 'success']);
+    }
+
+    /* Verify send */
+    public function verifySend(Request $request)
+    {
+        $request->user()->sendEmailVerificationNotification();
+
+        return back()->with(['message' => 'Verification link sent!', 'type' => 'success']);
     }
 }
