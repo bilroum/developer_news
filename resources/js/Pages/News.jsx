@@ -8,6 +8,7 @@ import { faCalendarDays, faBookOpen } from "@fortawesome/free-solid-svg-icons";
 import FlashMessage from "../Components/FlashMessage";
 import { useState, useEffect } from "react";
 import PostCard from "../Components/PostCard";
+import VerifyEmailMessage from "../Components/VerifyEmailMessage";
 
 function News({ posts }) {
     const [activeTag, setActiveTag] = useState(null);
@@ -17,6 +18,7 @@ function News({ posts }) {
     };
     return (
         <>
+        <VerifyEmailMessage/>
             <Head>
                 <title>Test Title</title>
             </Head>

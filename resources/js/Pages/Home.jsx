@@ -1,16 +1,17 @@
 import React from "react";
-import { Link,  Head } from "@inertiajs/react";
+import { Link, Head } from "@inertiajs/react";
 import FlashMessage from "../Components/FlashMessage";
 import { useState, useEffect } from "react";
 import PostCard from "../Components/PostCard";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faNewspaper } from "@fortawesome/free-solid-svg-icons";
 import HeroSection from "../Components/HeroSection";
-import useFlashMessage from '../hooks/useFlashMessage'
+import useFlashMessage from "../hooks/useFlashMessage";
+import VerifyEmailMessage from "../Components/VerifyEmailMessage";
 
 function Home({ posts }) {
     const { flashMessage, flashType, setFlashMessage } = useFlashMessage();
-console.log(posts);
+    console.log(posts);
     const [activeTag, setActiveTag] = useState(null);
 
     const handleTagClick = (tag) => {
@@ -39,8 +40,9 @@ console.log(posts);
                 />
             )}
 
-            <HeroSection />
+            <VerifyEmailMessage />
 
+            <HeroSection />
             <div className="md:max-w-screen-xl container mx-auto px-4 py-10">
                 <h1 className="text-teal-700 text-bold text-2xl mb-6">
                     Latest News
