@@ -76,7 +76,7 @@ function Register() {
                         label="Password"
                         id="password_confirmation"
                         name="password_confirmation"
-                        type={showPassword ? "text" : "password"}
+                        type={showConfirmPassword ? "text" : "password"}
                         onChange={(e) =>
                             setData("password_confirmation", e.target.value)
                         }
