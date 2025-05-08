@@ -7,11 +7,14 @@ function VerifyEmailMessage() {
 
     return (
         <>
-            {(auth?.user?.id && !auth.user?.email_verified_at) && (
-                <div class="border-b border-gray-200 bg-red-300 px-4 py-2 text-gray-900">
-                    <p class="text-center font-medium">
+            {auth?.user?.id && !auth.user?.email_verified_at && (
+                <div className="border-b border-gray-200 bg-red-300 px-4 py-2 text-gray-900">
+                    <p className="text-center font-medium">
                         Please verify your Email or{" "}
-                        <a href="/email/verify" class="inline-block underline">
+                        <a
+                            href="/email/verify"
+                            className="inline-block underline"
+                        >
                             {" "}
                             get resend link{" "}
                         </a>

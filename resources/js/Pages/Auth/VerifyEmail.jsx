@@ -21,7 +21,7 @@ export default function VerifyEmail() {
             <button
                 onClick={resendVerification}
                 disabled={processing}
-                className="bg-teal-600 mt-2 hover:bg-teal-700 text-white font-semibold py-2 px-4 rounded"
+                className="bg-teal-600 hover:bg-teal-700 text-white font-semibold py-2 px-4 rounded"
             >
                 Resend Verification Email
             </button>

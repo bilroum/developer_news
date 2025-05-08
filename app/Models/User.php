@@ -4,6 +4,7 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use App\Models\Post;
+use App\Notifications\CustomVerifyEmail;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -58,5 +59,11 @@ class User extends Authenticatable implements MustVerifyEmail
     public function savedPosts()
     {
         return $this->belongsToMany(Post::class, 'post_user_saved')->withTimestamps();
+    }
+
+    /* override the default sendEmailVerificationNotification */
+    public function sendEmailVerificationNotification()
+    {
+        $this->notify(new CustomVerifyEmail());
     }
 }

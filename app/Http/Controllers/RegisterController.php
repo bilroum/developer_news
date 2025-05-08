@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Auth\Events\Registered;
+use App\Notifications\CustomVerifyEmail;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 
 class RegisterController extends Controller
@@ -30,10 +31,9 @@ class RegisterController extends Controller
 
         $user = User::create($validateData);
 
-        event(new Registered($user));
+        $user->notify(new CustomVerifyEmail());
 
         auth()->login($user);
-
 
         //return redirect('/')->with(['message' => 'Registered successfully. You can now log in!', 'type' => 'success']);
         return redirect()->route('verification.notice');
@@ -52,7 +52,7 @@ class RegisterController extends Controller
     {
         $request->fulfill();
 
-        return redirect('/')->with(['message' => 'Verification success. You can now log in!', 'type' => 'success']);
+        return redirect('/')->with(['message' => 'Verification success. You are logged in!', 'type' => 'success']);
     }
 
     /* Verify send */
