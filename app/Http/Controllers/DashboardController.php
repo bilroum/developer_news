@@ -12,7 +12,7 @@ class DashboardController extends Controller
     {
         $user = Auth::user();
 
-        $posts = Post::where('user_id', $user->id)->get()->map(function ($post) use ($user) {
+        $posts = Post::where('user_id', $user->id)->latest()->paginate(5)->through(function ($post) use ($user) {
             return [
                 'id' => $post->id,
                 'title' => $post->title,

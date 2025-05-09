@@ -15,7 +15,7 @@ function PostForm({
                 className="bg-white p-6 rounded-lg shadow-md w-full max-w-2xl "
             >
                 <h1 className="text-2xl text-center font-bold mb-6 text-teal-900">
-                    {isEditing ? 'Update the post' : 'Create a new post'}
+                    {isEditing ? "Update the post" : "Create a new post"}
                 </h1>
 
                 {/* Title Input */}
@@ -47,6 +47,28 @@ function PostForm({
                         htmlFor="content"
                         className="block text-sm font-medium text-teal-700"
                     >
+                        Tags
+                    </label>
+                    <input
+                        type="text"
+                        id="tags"
+                        className="mt-1 w-full rounded border border-gray-200 p-2  sm:text-sm"
+                        placeholder="Tags seperated by comma or space"
+                        value={data.tags || ""}
+                        onChange={(e) =>
+                            setData({ ...data, tags: e.target.value })
+                        }
+                    />
+                    {errors.tags && (
+                        <p className="text-red-500 text-sm">{errors.tags}</p>
+                    )}
+                </div>
+
+                <div className="mb-4">
+                    <label
+                        htmlFor="content"
+                        className="block text-sm font-medium text-teal-700"
+                    >
                         Content
                     </label>
                     <textarea
@@ -71,7 +93,7 @@ function PostForm({
                         className="w-full rounded-md bg-teal-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-teal-700 hover:cursor-pointer"
                         disabled={processing}
                     >
-                        {isEditing ? 'Update': 'Create'}
+                        {isEditing ? "Update" : "Create"}
                     </button>
                 </div>
             </form>

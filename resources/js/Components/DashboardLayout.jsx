@@ -2,21 +2,23 @@
 import React, { useEffect } from "react";
 import { Link } from "@inertiajs/react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faHome, faUser, faBookmark } from "@fortawesome/free-solid-svg-icons";
+import {
+    faHome,
+    faUser,
+    faBookmark,
+    faPen,
+} from "@fortawesome/free-solid-svg-icons";
 import { usePage } from "@inertiajs/react";
 
 const DashboardLayout = ({ children }) => {
-const { auth } = usePage().props;
-const user = auth?.user;
-console.log(user);
+    const { auth } = usePage().props;
+    const user = auth?.user;
+    console.log(user);
     return (
         <div className="bg-gray-100 min-h-screen px-4">
             <div className="container mx-auto px-4 py-10">
                 <h1 className="text-teal-700 text-bold text-2xl mb-6">
-                    Dashboard{" "}
-                    <span className="md:hidden">
-                        -
-                    </span>
+                    Dashboard <span className="md:hidden">-</span>
                     <span className="text-gray-600 font-bold md:hidden">
                         {user.name}
                     </span>
@@ -28,6 +30,18 @@ console.log(user);
                             Menu
                         </h2>
                         <ul className="flex flex-col gap-6">
+                            <li>
+                                <Link
+                                    href="/posts/create"
+                                    className="flex items-center space-x-3 text-white hover:text-teal-300 transition duration-200 ease-in-out"
+                                >
+                                    <FontAwesomeIcon
+                                        icon={faPen}
+                                        className="text-xl"
+                                    />
+                                    <span className="text-lg">Create post</span>
+                                </Link>
+                            </li>
                             <li>
                                 <Link
                                     href="/dashboard"

@@ -79,7 +79,7 @@ function Home({ posts }) {
                     </h1>
                     <Link
                         className="md:min-w-[30%] md:mx-auto flex justify-center items-center rounded-md bg-teal-600 md:px-5  px-10 py-4  md:text-md md:font-medium text-white transition hover:bg-teal-700 "
-                        href="/news"
+                        href="/posts"
                     >
                         <FontAwesomeIcon icon={faNewspaper} className="mr-2" />
                         All News

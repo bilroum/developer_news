@@ -38,7 +38,7 @@ function News({ posts }) {
                     ))}
                 </div>
 
-                <div className="my-6 text-center">
+                <div className="my-6">
                     {/* Your news feed here */}
                     <Pagination posts={posts} />
                 </div>

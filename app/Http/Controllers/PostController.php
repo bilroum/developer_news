@@ -38,7 +38,8 @@ class PostController extends Controller
     {
         $validateData = $request->validate([
             'title' => 'required|string|max:255',
-            'content' => 'required|string|min:10'
+            'content' => 'required|string|min:10',
+            'tags'=>'nullable|string'
         ]);
 
         $validateData['user_id'] = auth()->user()->id;
@@ -85,7 +86,9 @@ class PostController extends Controller
 
         $validateData = $request->validate([
             'title' => 'required|string|max:255',
-            'content' => 'required|string|min:10'
+            'content' => 'required|string|min:10',
+            'tags' => 'nullable|string'
+
         ]);
 
         $post->update($validateData);

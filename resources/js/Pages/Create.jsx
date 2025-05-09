@@ -7,13 +7,14 @@ export default function Create() {
     const { data, setData, post, errors, setErrors, processing } = useForm({
         title: "",
         content: " ",
+        tags: "",
     });
 
     function handleSubmit(e) {
         e.preventDefault();
         post("/posts");
+        console.log(data);
     }
-
     return (
         <>
             <div className="flex flex-col justify-center items-center py-12 px-8">
@@ -23,7 +24,6 @@ export default function Create() {
                     handleSubmit={handleSubmit}
                     errors={errors}
                     processing={processing}
-                    
                 />
             </div>
         </>

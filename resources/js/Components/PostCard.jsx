@@ -10,13 +10,14 @@ import { faBookmark as regularBookmark } from "@fortawesome/free-regular-svg-ico
 import { useForm } from "@inertiajs/react";
 
 function PostCard({ post, onTagClick, isSaved }) {
-    const tagsStr = post.tags;
-    const tags = tagsStr.split(",");
+    const tags =
+        typeof post.tags === "string"
+            ? post.tags.split(",").filter((tag) => tag.trim() !== "")
+            : [];
     const { post: sendPost } = useForm();
 
     const toggleSave = () => {
-        sendPost(`/posts/${post.id}/toggle-save`, {
-        });
+        sendPost(`/posts/${post.id}/toggle-save`, {});
     };
 
     return (
@@ -113,7 +114,6 @@ function PostCard({ post, onTagClick, isSaved }) {
                             icon={isSaved ? solidBookmark : regularBookmark}
                             className="mr-2 text-2xl"
                         />
-                        
                     </button>
                 </div>
             </div>
