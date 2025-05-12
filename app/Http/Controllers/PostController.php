@@ -61,9 +61,26 @@ class PostController extends Controller
     public function show(Post $post)
     {
         $post->load('user');
+
+        $tags = collect(explode(',', $post->tags))->map(fn($tag) => trim($tag))->filter();
+
+        $query = Post::query();
+
+        if ($tags) {
+            $query->where('id', '!=', $post->id)
+                ->where(function ($q) use ($tags) {
+                    foreach ($tags as $tag) {
+                        $q->whereRaw('tags LIKE ?', ['%' . $tag . '%']);
+                    }
+                });
+        }
+
+        $relatedPosts = $query->limit(5)->get();
+
         //
         return inertia('Show', [
             'post' => $post,
+            'relatedPosts' => $relatedPosts,
             'can' => [
                 'update' => auth()->user()?->can('update', $post),
                 'delete' => auth()->user()?->can('delete', $post),

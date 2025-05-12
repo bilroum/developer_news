@@ -27,7 +27,7 @@ function FlashMessage({ message, onClose, type = "success" }) {
     return (
         <>
             <div
-                className={`fixed top-[5.5rem] left-1/2 transform -translate-x-1/2 ${bgColor} border border-gray-300 p-3 shadow-lg flex items-center gap-3 rounded-md max-w-md w-auto ${
+                className={`z-30 fixed top-[5.5rem] left-1/2 transform -translate-x-1/2 ${bgColor} border border-gray-300 p-3 shadow-lg flex items-center gap-3 rounded-md max-w-md w-auto ${
                     isClosing ? "animate-slide-out-top" : "animate-slide-in-top"
                 }`}
             >

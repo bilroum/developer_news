@@ -11,7 +11,7 @@ import VerifyEmailMessage from "../Components/VerifyEmailMessage";
 
 function Show({ post, relatedPosts = [], can }) {
     const { delete: destroy } = useForm();
-
+    console.log(relatedPosts);
     const handleDelete = (e) => {
         e.preventDefault();
 
@@ -57,9 +57,8 @@ function Show({ post, relatedPosts = [], can }) {
                             </div>
 
                             {/* Article oimage */}
-                            <img src={post.image_url}/>
+                            <img src={post.image_url} />
 
-                            
                             {/* Article Content */}
                             <p className="mt-4 text-lg text-gray-800 leading-relaxed">
                                 {post.content}
