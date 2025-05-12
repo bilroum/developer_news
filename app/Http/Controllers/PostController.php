@@ -70,7 +70,7 @@ class PostController extends Controller
             $query->where('id', '!=', $post->id)
                 ->where(function ($q) use ($tags) {
                     foreach ($tags as $tag) {
-                        $q->whereRaw('tags LIKE ?', ['%' . $tag . '%']);
+                        $q->orWhereRaw('tags LIKE ?', ['%' . $tag . '%']);
                     }
                 });
         }

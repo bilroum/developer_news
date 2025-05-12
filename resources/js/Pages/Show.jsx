@@ -107,15 +107,43 @@ function Show({ post, relatedPosts = [], can }) {
                                 Related Posts
                             </h2>
                             {relatedPosts.length > 0 ? (
-                                <ul className="space-y-3">
+                                <ul className="space-y-4">
                                     {relatedPosts.map((related) => (
-                                        <li key={related.id}>
-                                            <Link
-                                                href={`/posts/${related.id}`}
-                                                className="text-teal-600 hover:underline"
-                                            >
-                                                {related.title}
-                                            </Link>
+                                        <li
+                                            key={related.id}
+                                            className="flex items-start space-x-4"
+                                        >
+                                            {/* Thumbnail */}
+                                            {(related.image_url || related) && (
+                                                <img
+                                                    src={
+                                                        related.image_url ||
+                                                        "/images/default-profile.png"
+                                                    }
+                                                    alt={related.title}
+                                                    className="w-16 h-16 object-cover rounded"
+                                                />
+                                            )}
+
+                                            {/* Post Info */}
+                                            <div className="flex-1">
+                                                <Link
+                                                    href={`/posts/${related.id}`}
+                                                    className="text-sm font-semibold text-teal-700 hover:underline block"
+                                                >
+                                                    {related.title}
+                                                </Link>
+
+                                                <p className="text-xs text-gray-600 mt-1">
+                                                    By{" "}
+                                                    {related.user?.name ??
+                                                        "Unknown"}{" "}
+                                                    •{" "}
+                                                    {formatDate(
+                                                        related.created_at
+                                                    )}
+                                                </p>
+                                            </div>
                                         </li>
                                     ))}
                                 </ul>
