@@ -8,6 +8,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { formatDate } from "../utils/formatDate";
 import VerifyEmailMessage from "../Components/VerifyEmailMessage";
+import BackButton from "../Components/backButton";
 
 function Show({ post, relatedPosts = [], can }) {
     const { delete: destroy } = useForm();
@@ -23,9 +24,10 @@ function Show({ post, relatedPosts = [], can }) {
     return (
         <>
             <VerifyEmailMessage />
-
             <div className="bg-gray-100 min-h-screen px-4">
                 <div className="container mx-auto py-10">
+                    <BackButton />
+
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         {/* Main Article - Takes 2 Columns */}
                         <div className="bg-white rounded-lg shadow-md p-6 md:col-span-2">

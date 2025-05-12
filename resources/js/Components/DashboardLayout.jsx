@@ -9,6 +9,7 @@ import {
     faPen,
 } from "@fortawesome/free-solid-svg-icons";
 import { usePage } from "@inertiajs/react";
+import BackButton from "./backButton";
 
 const DashboardLayout = ({ children }) => {
     const { auth } = usePage().props;
