@@ -1,4 +1,6 @@
-import React from 'react'
+import React from "react";
+import { useState } from "react";
+import { useEffect } from "react";
 
 function PostForm({
     data,
@@ -8,10 +10,18 @@ function PostForm({
     processing,
     isEditing = false,
 }) {
+    const [previewUrl, setPreviewUrl] = useState(null);
+    // Set preview image if editing and there's already an image_url
+    useEffect(() => {
+        if (isEditing && data.image_url && typeof data.image_url === "string") {
+            setPreviewUrl(data.image_url);
+        }
+    }, [isEditing, data.image_url]);
     return (
         <>
             <form
                 onSubmit={handleSubmit}
+                encType="multipart/form-data"
                 className="bg-white p-6 rounded-lg shadow-md w-full max-w-2xl "
             >
                 <h1 className="text-2xl text-center font-bold mb-6 text-teal-900">
@@ -31,7 +41,7 @@ function PostForm({
                         id="title"
                         className="mt-1 w-full rounded border border-gray-200 p-2  sm:text-sm"
                         placeholder="React Native..."
-                        value={data.title || ""}
+                        value={data.title}
                         onChange={(e) =>
                             setData({ ...data, title: e.target.value })
                         }
@@ -41,7 +51,7 @@ function PostForm({
                     )}
                 </div>
 
-                {/* Content Textarea */}
+                {/* Tags */}
                 <div className="mb-4">
                     <label
                         htmlFor="content"
@@ -64,6 +74,7 @@ function PostForm({
                     )}
                 </div>
 
+                {/* Content */}
                 <div className="mb-4">
                     <label
                         htmlFor="content"
@@ -77,13 +88,61 @@ function PostForm({
                         rows={7}
                         className="mt-1 w-full rounded border border-gray-200 p-2 shadow-sm sm:text-sm"
                         placeholder="Lorem ipsum dolor est..."
-                        value={data.content !== " " ? data.content : ""}
+                        value={data.content}
                         onChange={(e) =>
                             setData({ ...data, content: e.target.value })
                         }
                     ></textarea>
                     {errors.content && (
-                        <p className="text-red-500 text-sm">{errors.content}</p>
+                        <p className="text-red-500 text-sm">
+                            {errors.image_url}
+                        </p>
+                    )}
+                </div>
+
+                {/* Image */}
+                <div className="mb-4">
+                    <label
+                        htmlFor="image_url"
+                        className="block text-sm font-medium text-teal-700"
+                    >
+                        Image{" "}
+                    </label>
+
+                    <div className="mb-4">
+                        {previewUrl && (
+                            <img
+                                src={previewUrl}
+                                alt="Image for card header"
+                                className="md:w-48 md:h-48 w-24 h-24 object-cover rounded-lg border-4 border-gray-200"
+                            />
+                        )}
+                    </div>
+
+                    <input
+                        type="file"
+                        id="image_url"
+                        name="image_url"
+                        accept="image/*"
+                        onChange={(e) => {
+                            const file = e.target.files[0];
+                            if (file) {
+                                setData("image_url", file);
+                                setPreviewUrl(URL.createObjectURL(file)); // Show live preview
+                            }
+                        }}
+                        className="mt-1 block w-full text-sm text-gray-500
+                   file:mr-4 file:py-2 file:px-4
+                   file:rounded-lg file:border-0
+                   file:text-sm file:font-semibold
+                   file:bg-teal-50 file:text-teal-700
+                   hover:file:bg-teal-100"
+                    />
+
+                    {errors.profile_photo && (
+                        <div className="text-red-500 text-sm">
+                            {errors.profile_photo}
+                        </div>
                     )}
                 </div>
 
@@ -101,4 +160,4 @@ function PostForm({
     );
 }
 
-export default PostForm
+export default PostForm;

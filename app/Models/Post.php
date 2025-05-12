@@ -18,7 +18,8 @@ class Post extends Model
         'content',
         'tags',
         'slug',
-        'user_id'
+        'user_id',
+        'image_url'
     ];
 
     /**
@@ -29,11 +30,22 @@ class Post extends Model
         parent::boot();
 
         static::creating(function ($post) {
-            $post->slug = Str::slug($post->title);
+            $baseSlug = Str::slug($post->title);
+            $slug = $baseSlug;
+            $counter = 1;
+
+            // Check if slug already exists
+            while (Post::where('slug', $slug)->exists()) {
+                $slug = $baseSlug . '-' . $counter++;
+            }
+
+            $post->slug = $slug;
         });
     }
 
-    public function user():BelongsTo{
+
+    public function user(): BelongsTo
+    {
         return $this->belongsTo(User::class);
     }
 

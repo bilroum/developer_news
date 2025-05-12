@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Http\Requests\StorePostRequest;
 use App\Http\Requests\UpdatePostRequest;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Support\Facades\Storage;
 
 class PostController extends Controller
 {
@@ -39,10 +40,16 @@ class PostController extends Controller
         $validateData = $request->validate([
             'title' => 'required|string|max:255',
             'content' => 'required|string|min:10',
-            'tags'=>'nullable|string'
+            'tags' => 'nullable|string',
+            'image_url' => 'nullable|image|max:2048',
         ]);
 
         $validateData['user_id'] = auth()->user()->id;
+
+        if ($request->hasFile('image_url')) {
+            $path = $request->file('image_url')->store('post_images', 'public');
+            $validateData['image_url'] = Storage::url($path);
+        }
         Post::create($validateData);
 
         return redirect('/')->with(['message' => 'Post successfully created!', 'type' => 'success']);
@@ -87,17 +94,32 @@ class PostController extends Controller
         $validateData = $request->validate([
             'title' => 'required|string|max:255',
             'content' => 'required|string|min:10',
-            'tags' => 'nullable|string'
+            'tags' => 'nullable|string',
+            'image_url' => 'nullable|image|max:2048',
 
         ]);
 
-        $post->update($validateData);
-        if ($request->query('from') === 'dashboard') {
+        $post->title = $request->input('title');
+        $post->content = $request->input('content');
+        $post->tags = $request->input('tags');
+
+        if ($request->hasFile('image_url')) {
+            if ($post->image_url) {
+                Storage::delete('/public/post_images/' . basename($post->image_url));
+            }
+            $path = $request->file('image_url')->store('post_images', 'public');
+            $post->image_url = Storage::url($path);
+        }
+
+        $post->save();
+
+        if ($request->input('from') === 'dashboard') {
 
             return redirect()->route('dashboard')->with(['message' => 'Post updated', 'type' => 'success']);
         }
 
-        return redirect('/')->with(['message' => 'Post successfully updated!', 'type' => 'success']);
+
+        return redirect()->intended('/')->with(['message' => 'Post successfully updated!', 'type' => 'success']);
     }
 
     /**

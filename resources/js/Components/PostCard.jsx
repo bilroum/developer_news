@@ -27,23 +27,37 @@ function PostCard({ post, onTagClick, isSaved }) {
                     href="#"
                     className="relative rounded-lg bg-white p-4 shadow-md sm:p-6 flex flex-col h-full hover:bg-gray-50 transition-all duration-200"
                 >
+                    {/* Post image (user-uploaded or fallback) */}
+                    <div
+                        className={`${post.image_url ? 'h-38 w-full overflow-hidden rounded-md mb-4' : 'hidden'}`}
+                    >
+                        <img
+                            src={post.image_url || ""}
+                            alt={post.title}
+                            className="w-full h-full object-cover"
+                        />
+                    </div>
                     <div className="sm:flex sm:justify-between sm:gap-4 lg:gap-6 flex-grow">
-                        <div className="sm:order-last sm:shrink-0">
-                            <img
-                                alt=""
-                                src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1180&q=80"
-                                className="size-16 rounded-full object-cover sm:size-[72px]"
-                            />
-                        </div>
-
                         <div className="mt-4 sm:mt-0">
                             <h3 className="text-lg font-medium text-pretty text-gray-900">
                                 {post.title}
                             </h3>
 
-                            <p className="mt-1 text-sm text-gray-700">
-                                By {post.user?.name ?? "Unknown"}
-                            </p>
+                            <div className="flex items-center gap-1">
+                                <span className="mt-1 text-sm text-gray-700 mr-2">
+                                    written by
+                                </span>
+
+                                <img
+                                    alt=""
+                                    src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1180&q=80"
+                                    className="size-5 rounded-full object-cover md:size-8"
+                                />
+                                <span className="mt-1 text-sm text-gray-700">
+                                    {" "}
+                                    {post.user?.name ?? "Unknown"}
+                                </span>
+                            </div>
 
                             <p className="mt-4  text-sm text-pretty text-gray-700">
                                 {truncateText(post.content)}

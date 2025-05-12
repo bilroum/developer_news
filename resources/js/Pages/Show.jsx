@@ -56,6 +56,10 @@ function Show({ post, relatedPosts = [], can }) {
                                 </div>
                             </div>
 
+                            {/* Article oimage */}
+                            <img src={post.image_url}/>
+
+                            
                             {/* Article Content */}
                             <p className="mt-4 text-lg text-gray-800 leading-relaxed">
                                 {post.content}

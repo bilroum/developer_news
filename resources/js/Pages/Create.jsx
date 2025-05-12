@@ -6,14 +6,14 @@ import PostForm from "../Components/PostForm";
 export default function Create() {
     const { data, setData, post, errors, setErrors, processing } = useForm({
         title: "",
-        content: " ",
+        content: "",
         tags: "",
+        image_url: null,
     });
 
     function handleSubmit(e) {
         e.preventDefault();
         post("/posts");
-        console.log(data);
     }
     return (
         <>
