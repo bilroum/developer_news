@@ -17,6 +17,7 @@ function PostForm({
             setPreviewUrl(data.image_url);
         }
     }, [isEditing, data.image_url]);
+
     return (
         <>
             <form

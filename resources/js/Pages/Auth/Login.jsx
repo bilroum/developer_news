@@ -10,8 +10,10 @@ import ShowHideButton from "../../Components/ShowHideButton";
 import FormSubmitButton from "../../Components/FormSubmitButton";
 import ExistAccount from "../../Components/ExistAccount";
 import FormRadio from "../../Components/FormRadio";
+import useFlashMessage from "../../hooks/useFlashMessage";
 
 function Login() {
+     const { flashMessage, flashType, setFlashMessage } = useFlashMessage();
     const [remember, setRemember] = useState(false);
     const { data, setData, post, errors, setError } = useForm({
         email: "",
@@ -29,6 +31,13 @@ function Login() {
     return (
         <>
             <div className=" flex flex-col justify-center items-center py-12 px-8">
+                {flashMessage && (
+                    <FlashMessage
+                        message={flashMessage}
+                        type={flashType}
+                        onClose={() => setFlashMessage("")}
+                    />
+                )}
                 <form
                     onSubmit={handleRegister}
                     className="bg-white p-6 rounded-lg shadow-md w-full max-w-2xl "
@@ -84,6 +93,11 @@ function Login() {
                         text="Don't have an account?"
                         route="/register"
                         textLink="Register"
+                    />
+                    <ExistAccount
+                        text="Forgot Password?"
+                        route="/forgot-password"
+                        textLink="Password Reset"
                     />
                 </form>
             </div>

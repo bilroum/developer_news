@@ -32,21 +32,6 @@ function profile({ user }) {
     const [showNewPassword, setshowNewPassword] = useState(false); // For toggling password visibility
     const [showConfirmPassword, setShowConfirmPassword] = useState(false); // For toggling confirm password visibility
 
-    /*    function handleSubmit(e) {
-        e.preventDefault();
-        patch("/dashboard/profile", {
-            // Reset the password fields if the update is successful
-            onSuccess: () => {
-                setData({
-                    ...data, // Preserve other fields (name, email)
-                    password: "",
-                    password_confirmation: "",
-                    current_password: "", // Clear current password as well
-                    profile_photo: null, 
-                });
-            },
-        });
-    } */
     function handleSubmit(e) {
         e.preventDefault();
 
@@ -72,7 +57,7 @@ function profile({ user }) {
         }
 
         router.post("/dashboard/profile", formData, {
-            forceFormData: true, // Important: tells Inertia to send as multipart/form-data
+            forceFormData: true,
             onSuccess: () => {
                 setData((prev) => ({
                     ...prev,
@@ -113,7 +98,7 @@ function profile({ user }) {
                 <div className="flex flex-col space-y-4">
                     <form
                         onSubmit={handleSubmit}
-                        encType="multipart/form-data" // ← ADD THIS
+                        encType="multipart/form-data"
                         className="bg-white  rounded-lg  w-full max-w-2xl "
                     >
                         {/* Name Input */}
@@ -162,7 +147,7 @@ function profile({ user }) {
                                 id="profile_photo"
                                 name="profile_photo"
                                 accept="image/*"
-                                capture="environment"
+                                capture="user"
                                 onChange={(e) => {
                                     const file = e.target.files[0];
                                     if (file) {
